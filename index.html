@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirelon Analytics – Podaci koji odgovaraju na pitanja</title>
+<meta name="description" content="Kirelon Analytics pretvara poslovne podatke u jasne izvještaje, analize i odluke – bez nepotrebne složenosti.">
+<meta property="og:title" content="Kirelon Analytics – Podaci koji odgovaraju na pitanja">
+<meta property="og:description" content="Izvještaji, analize i prognoze za tvrtke.">
+<meta property="og:url" content="https://kirelonanalytics.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F8FA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%230E9F8E'/%3E%3Crect x='13' y='8' width='6' height='20' fill='%231D2433'/%3E%3Crect x='22' y='12' width='6' height='16' fill='%23F5A524'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --papir: #F7F8FA;
+    --grafit: #1D2433;
+    --tirkiz: #0E9F8E;
+    --jantar: #F5A524;
+    --magla: #E3E7EE;
+    --siva: #5B6475;
+    --font: Seravek, "Segoe UI", "Gill Sans Nova", Calibri, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papir); color: var(--grafit); font: 400 1.0625rem/1.65 var(--font); }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--tirkiz); outline-offset: 3px; border-radius: 3px; }
+  .okvir { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  [data-zentrale]:empty { display: none; }
+  .red:not(:has([data-zentrale]:not(:empty))) { display: none; }
+
+  .zaglavlje { display: flex; justify-content: space-between; align-items: center; padding-block: 1.4rem; }
+  .logo { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; font-size: 1.15rem; text-decoration: none; }
+  .logo svg { width: 1.4rem; height: 1.4rem; }
+  .zaglavlje nav { display: flex; gap: 1.6rem; color: var(--siva); }
+  .zaglavlje nav a { text-decoration: none; }
+  .zaglavlje nav a:hover { color: var(--tirkiz); }
+
+  /* Uvod: rešetka malih grafova */
+  .uvod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 9vh, 6rem); }
+  .uvod h1 { font-size: clamp(2.5rem, 5vw, 4.3rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; }
+  .uvod p { margin-top: 1.4rem; color: var(--siva); font-size: 1.2rem; max-width: 32rem; }
+  .gumb { display: inline-block; margin-top: 2rem; padding: .85rem 1.4rem; border-radius: 8px; background: var(--grafit); color: var(--papir); text-decoration: none; font-weight: 600; }
+  .gumb:hover { background: var(--tirkiz); }
+  .grafovi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--magla); border: 1px solid var(--magla); border-radius: 12px; overflow: hidden; }
+  .grafovi svg { display: block; width: 100%; height: auto; background: #fff; }
+  .grafovi .crta { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--d); stroke-dashoffset: var(--d); animation: crtaj 1.4s var(--k, 0s) cubic-bezier(.3,.7,.2,1) forwards; }
+  .grafovi .stup { transform-origin: bottom; transform-box: fill-box; animation: rast .9s var(--k, 0s) cubic-bezier(.3,.7,.2,1) both; }
+  @keyframes crtaj { to { stroke-dashoffset: 0; } }
+  @keyframes rast { from { transform: scaleY(0); } }
+
+  /* Pitanja */
+  .pitanja { padding-block: clamp(4rem, 10vh, 6.5rem); border-top: 1px solid var(--magla); }
+  .pitanja h2, .nacin h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 600; letter-spacing: -.015em; margin-bottom: 2.2rem; max-width: 22ch; }
+  .popis { list-style: none; margin: 0; padding: 0; }
+  .popis li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--magla); }
+  .popis .pit { font-size: 1.35rem; font-weight: 600; }
+  .popis .pit::before { content: "?"; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--jantar); color: var(--grafit); font-size: 1rem; margin-right: .7rem; vertical-align: .15em; }
+  .popis .odg { color: var(--siva); }
+  .popis .odg strong { color: var(--tirkiz); font-weight: 600; }
+
+  /* Način rada */
+  .nacin { padding-block: clamp(4rem, 10vh, 6.5rem); background: var(--grafit); color: var(--papir); }
+  .nacin h2 { color: #fff; }
+  .koraci { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; position: relative; counter-reset: k; }
+  .koraci::before { content: ""; position: absolute; left: 0; right: 0; top: .75rem; height: 2px; background: linear-gradient(90deg, var(--tirkiz), var(--jantar)); }
+  .koraci li { counter-increment: k; position: relative; padding-top: 2.6rem; }
+  .koraci li::before { content: counter(k); position: absolute; top: 0; left: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--grafit); border: 2px solid var(--tirkiz); display: grid; place-items: center; font-size: .9rem; font-weight: 600; }
+  .koraci h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+  .koraci p { color: #AEB6C4; font-size: 1rem; }
+
+  /* Kontakt */
+  .kontakt { padding-block: clamp(4rem, 10vh, 6.5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .kontakt h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+  .kontakt .posta { display: inline-block; margin-top: 1.2rem; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; color: var(--tirkiz); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .kontakt .podaci { color: var(--siva); display: grid; gap: .2rem; }
+  .kontakt .podaci .firma { color: var(--grafit); font-weight: 600; }
+  .podnozje { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem; border-top: 1px solid var(--magla); color: var(--siva); font-size: .95rem; }
+
+  @media (max-width: 880px) {
+    .uvod, .kontakt { grid-template-columns: 1fr; }
+    .popis li { grid-template-columns: 1fr; gap: .4rem; }
+    .koraci { grid-template-columns: 1fr 1fr; }
+    .koraci::before { display: none; }
+  }
+  @media (max-width: 520px) {
+    .zaglavlje nav a:not(.uvijek) { display: none; }
+    .koraci { grid-template-columns: 1fr; }
+    .grafovi { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grafovi .crta { animation: none; stroke-dashoffset: 0; }
+    .grafovi .stup { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="okvir">
+  <header class="zaglavlje">
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="#0E9F8E"/><rect x="13" y="8" width="6" height="20" fill="#1D2433"/><rect x="22" y="12" width="6" height="16" fill="#F5A524"/></svg>Kirelon Analytics</a>
+    <nav aria-label="Navigacija">
+      <a href="#pitanja">Usluge</a>
+      <a href="#nacin">Način rada</a>
+      <a class="uvijek" href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <section class="uvod" aria-labelledby="naslov">
+    <div>
+      <h1 id="naslov">Podaci koji odgovaraju na vaša pitanja.</h1>
+      <p>Kirelon Analytics pretvara poslovne podatke u jasne izvještaje i analize – tako da odluke donosite na temelju činjenica, a ne osjećaja.</p>
+      <a class="gumb" href="#kontakt">Razgovarajmo o vašim podacima</a>
+    </div>
+    <div class="grafovi" id="grafovi" role="img" aria-label="Ukrasni prikaz malih grafikona"></div>
+  </section>
+</div>
+
+<section class="pitanja okvir" id="pitanja" aria-labelledby="pitanja-naslov">
+  <h2 id="pitanja-naslov">Pitanja na koja pomažemo odgovoriti</h2>
+  <ul class="popis">
+    <li><span class="pit">Kako zapravo stoji naše poslovanje?</span><span class="odg"><strong>Izvještaji i nadzorne ploče</strong> – ključne brojke na jednom mjestu, ažurirane i razumljive svima.</span></li>
+    <li><span class="pit">Zašto se nešto promijenilo?</span><span class="odg"><strong>Analiza podataka</strong> – tražimo uzroke iza trendova, odstupanja i neočekivanih rezultata.</span></li>
+    <li><span class="pit">Što nas vjerojatno čeka?</span><span class="odg"><strong>Prognoze</strong> – procjene potražnje, prodaje ili troškova na temelju vaših povijesnih podataka.</span></li>
+    <li><span class="pit">Možemo li vjerovati svojim brojkama?</span><span class="odg"><strong>Kvaliteta podataka</strong> – sređujemo izvore, uklanjamo duplikate i postavljamo jasna pravila.</span></li>
+  </ul>
+</section>
+
+<section class="nacin" id="nacin" aria-labelledby="nacin-naslov">
+  <div class="okvir">
+    <h2 id="nacin-naslov">Kako radimo</h2>
+    <ol class="koraci">
+      <li><h3>Pitanje</h3><p>Zajedno definiramo što točno želite saznati.</p></li>
+      <li><h3>Podaci</h3><p>Prikupljamo i sređujemo podatke iz vaših sustava.</p></li>
+      <li><h3>Analiza</h3><p>Tražimo odgovore i provjeravamo ih s vama.</p></li>
+      <li><h3>Primjena</h3><p>Rezultate predajemo u obliku koji se svakodnevno koristi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="okvir">
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-naslov">
+    <div>
+      <h2 id="kontakt-naslov">Imate podatke, a nemate odgovore?</h2>
+      <a class="posta" data-zentrale="email" href="mailto:analitika@kirelonanalytics.com">analitika@kirelonanalytics.com</a>
+    </div>
+    <div class="podaci">
+      <p class="red firma"><span data-zentrale="firma">Kirelon Analytics</span></p>
+      <p class="red"><span data-zentrale="ansprechpartner"></span></p>
+      <p class="red"><span data-zentrale="adresse"></span></p>
+      <p class="red"><span data-zentrale="stadt"></span></p>
+      <p class="red"><span data-zentrale="land"></span></p>
+    </div>
+  </section>
+  <footer class="podnozje">
+    <span>© <span data-zentrale="firma">Kirelon Analytics</span></span>
+    <a href="/impressum.html">Pravne informacije</a>
+  </footer>
+</div>
+
+<script>
+// Ukrasni mini-grafovi (bez stvarnih brojki): linije i stupci nastaju pri učitavanju
+(() => {
+  const el = document.getElementById('grafovi')
+  const boje = ['#0E9F8E', '#1D2433', '#F5A524']
+  const W = 160, H = 110
+  const nasumicno = (n, a, b) => Array.from({ length: n }, () => a + Math.random() * (b - a))
+  for (let i = 0; i < 6; i++) {
+    const boja = boje[i % 3]
+    let tijelo = ''
+    if (i % 2 === 0) {
+      const t = nasumicno(9, 25, 90)
+      for (let j = 1; j < t.length; j++) t[j] = Math.max(15, Math.min(95, t[j - 1] + (t[j] - 55) * 0.5))
+      const pts = t.map((v, j) => `${12 + j * ((W - 24) / (t.length - 1))},${H - v}`).join(' ')
+      tijelo = `<polyline class="crta" points="${pts}" stroke="${boja}" style="--d:400;--k:${i * 0.12}s"/>`
+    } else {
+      const t = nasumicno(6, 18, 80)
+      tijelo = t.map((v, j) => `<rect class="stup" x="${16 + j * 23}" y="${H - 12 - v}" width="14" height="${v}" rx="2" fill="${boja}" opacity="${0.55 + j * 0.08}" style="--k:${i * 0.12 + j * 0.05}s"/>`).join('')
+    }
+    el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="12" y1="${H - 12}" x2="${W - 12}" y2="${H - 12}" stroke="#E3E7EE" stroke-width="1.5"/>${tijelo}</svg>`)
+  }
+})()
+</script>
+</body>
+</html>
